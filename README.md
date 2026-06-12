@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crisp Heart
 
-## Getting Started
+Marketing site for Crisp Heart — solar-powered compact homes for solo living. A single-page Next.js App Router site with scroll-driven, animated landing sections.
 
-First, run the development server:
+## Tech stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Area | Choice |
+| --- | --- |
+| Framework | [Next.js](https://nextjs.org) 16 (App Router, Turbopack) |
+| Language | TypeScript 5 |
+| UI runtime | React 19 |
+| Styling | Tailwind CSS v4 (config-as-CSS via `@theme` in `app/globals.css`) |
+| Animation | Framer Motion 12, GSAP 3 + `@gsap/react` (ScrollTrigger) |
+| Icons | lucide-react (plus custom SVGs in `components/ui/SocialIcons.tsx`) |
+| Fonts | `next/font/google` — Cormorant Garamond (display), DM Sans (body), Anton (headlines) |
+| Utilities | clsx, tailwind-merge (`cn()` in `lib/utils.ts`) |
+
+All media (images/video/frame sequences) is served locally from `public/` — there are no remote image hosts or external APIs, so **no environment variables are required**.
+
+## Requirements
+
+- Node.js 20+ (Next.js 16 baseline)
+- npm (a `package-lock.json` is committed)
+
+## Folder structure
+
+```
+crisp-heart/
+├── app/
+│   ├── globals.css        # Tailwind v4 import + @theme design tokens, base styles
+│   ├── layout.tsx         # Root layout: fonts, metadata, Providers, Footer
+│   └── page.tsx           # Home route — composes the landing sections
+├── components/
+│   ├── landing/           # Page sections (HeroSection, StoryFlow, SolarSeriesSection,
+│   │                      #   FAQSection, CTAFormSection, and others)
+│   ├── layout/            # Footer, Navbar, Providers (MotionConfig wrapper)
+│   └── ui/                # Reusable primitives (ScrollExpandMedia, CircularGallery,
+│                          #   ParallaxBackground/TiltImage, ExpandingCards, FlowArt,
+│                          #   SpiralField, AnimatedSection, SocialIcons)
+├── lib/
+│   ├── data/              # Static content (properties.ts, blogPosts.ts)
+│   └── utils.ts           # cn() class-merge helper
+├── public/
+│   ├── images/            # PNG art used across sections
+│   └── videos/            # Hero video + frame sequence (Frames/)
+├── next.config.ts         # Turbopack root + next/image quality settings
+├── postcss.config.mjs     # @tailwindcss/postcss
+├── eslint.config.mjs      # eslint-config-next
+├── tailwind.config.ts
+└── tsconfig.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The `@/*` import alias maps to the project root (see `tsconfig.json`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+The dev server runs on [http://localhost:3000](http://localhost:3000). Editing files under `app/` or `components/` hot-reloads the page.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local dev server (Turbopack) |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build (run `build` first) |
+| `npm run lint` | Run ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Build & deploy
 
-## Deploy on Vercel
+```bash
+npm run build   # produces the optimized .next/ output
+npm run start   # serves it locally on http://localhost:3000
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app is a standard Next.js build and deploys to any Node host or platform with first-class Next support (e.g. Vercel). No build-time environment variables are needed.
